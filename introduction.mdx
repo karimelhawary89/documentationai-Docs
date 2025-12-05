@@ -1,0 +1,117 @@
+---
+title: Introduction
+description: Overview of Aaron AI Documentation and its core capabilities
+---
+
+## Getting Started with Aaron AI
+
+Aaron AI Documentation is a powerful platform designed to streamline the creation, organization, and management of technical documentation for developers and teams. Whether you're building APIs, maintaining code repositories, or creating user guides, Aaron AI helps you generate comprehensive, accurate documentation with minimal effort.
+
+Our AI-powered tools analyze your codebase, API specifications, and existing documentation to produce professional, self-contained pages that are easy to navigate and maintain.
+
+<Columns cols={3}>
+  <Card title="Quick Setup" icon="zap" href="#quick-setup">
+    Get started in minutes with our guided setup process.
+  </Card>
+  <Card title="API Integration" icon="code" href="#api-integration">
+    Connect your repositories and APIs seamlessly.
+  </Card>
+  <Card title="AI-Powered Generation" icon="sparkles" href="#ai-generation">
+    Leverage AI to create documentation automatically.
+  </Card>
+</Columns>
+
+## Key Features
+
+Aaron AI offers a suite of features to enhance your documentation workflow:
+
+- **Automated Content Generation**: Use AI to create detailed explanations, code examples, and API references from your source code.
+- **Multi-Format Support**: Generate documentation in various formats, including MDX for interactive web docs.
+- **Version Control Integration**: Keep documentation synchronized with your codebase changes.
+- **Collaborative Editing**: Work with your team in real-time on documentation projects.
+
+<Tabs>
+  <Tab title="Web Interface" icon="monitor">
+    Access Aaron AI through our intuitive web dashboard to manage all your documentation needs.
+    
+    <Steps>
+      <Step title="Sign Up" icon="user">
+        Create your account at aaron.ai and verify your email.
+      </Step>
+      <Step title="Connect Repository" icon="git-branch">
+        Link your GitHub or GitLab repository for automatic analysis.
+      </Step>
+      <Step title="Generate Docs" icon="file-text">
+        Let AI scan your code and generate initial documentation.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="API Access" icon="terminal">
+    Use our REST API for programmatic documentation generation.
+    
+    <CodeGroup tabs="cURL,Python">
+      ````bash
+      curl -X POST https://api.aaron.ai/v1/generate \
+        -H "Authorization: Bearer YOUR_API_KEY" \
+        -d '{"repo": "your/repo", "format": "mdx"}'
+      ````
+      ````python
+import requests
+
+response = requests.post(
+    "https://api.aaron.ai/v1/generate",
+    headers={"Authorization": "Bearer YOUR_API_KEY"},
+    json={"repo": "your/repo", "format": "mdx"}
+)
+print(response.json())
+      ````
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+## Best Practices
+
+<Callout kind="info">
+  For optimal results, ensure your codebase has clear comments and docstrings. This helps our AI generate more accurate and comprehensive documentation.
+</Callout>
+
+<Expandable title="Advanced Configuration" default-open="false">
+  Learn about customizing AI behavior and output formats.
+  
+  You can configure various aspects of the documentation generation process:
+  
+  - **Prompt Engineering**: Customize the AI prompts to match your documentation style.
+  - **Template Selection**: Choose from predefined templates or create custom ones.
+  - **Quality Checks**: Enable automated validation of generated content.
+  
+  <ParamField path="config" param-type="object" required="true">
+    Configuration object for AI settings.
+  </ParamField>
+  
+  <ResponseField name="status" field-type="string" required="true">
+    Status of the configuration update.
+  </ResponseField>
+</Expandable>
+
+## Troubleshooting
+
+If you encounter issues during setup, here are some common solutions:
+
+<ExpandableGroup>
+  <Expandable title="Repository Connection Fails" default-open="false">
+    Ensure you have proper permissions and the repository is public or you've granted access.
+  </Expandable>
+  <Expandable title="AI Generation Errors" default-open="false">
+    Check your API key validity and rate limits. Contact support if issues persist.
+  </Expandable>
+</ExpandableGroup>
+
+## What's Next
+
+Now that you understand Aaron AI's capabilities, explore our guides for specific use cases:
+
+- Learn about [Authentication](#authentication) to secure your documentation.
+- Discover [API Integration](#api-integration) options.
+- Check out our [Changelog](#changelog) for recent updates.
+
+With Aaron AI, creating and maintaining documentation has never been easier. Get started today and transform your documentation workflow.

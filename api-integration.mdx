@@ -1,0 +1,171 @@
+---
+title: API Integration
+description: Connect your repositories and systems to Aaron AI for automated documentation generation
+---
+
+## Overview
+
+API integration allows you to connect Aaron AI with your existing development workflow, enabling automatic documentation generation from code changes, API specifications, and repository updates.
+
+## Repository Integration
+
+Connect your GitHub, GitLab, or Bitbucket repositories to enable automatic documentation updates.
+
+<Steps>
+  <Step title="Authorize Repository" icon="git-branch">
+    Grant Aaron AI access to your repository through OAuth.
+  </Step>
+  <Step title="Configure Webhooks" icon="webhook">
+    Set up webhooks to trigger documentation generation on pushes.
+  </Step>
+  <Step title="Set Up Automation" icon="settings">
+    Configure automated workflows for documentation updates.
+  </Step>
+</Steps>
+
+<Callout kind="info">
+  Repository integration requires admin access to set up webhooks and access repository contents.
+</Callout>
+
+## API Specification Support
+
+Aaron AI supports various API specification formats for comprehensive documentation generation.
+
+<Tabs>
+  <Tab title="OpenAPI" icon="file-text">
+    Generate documentation from OpenAPI/Swagger specifications.
+    
+    <CodeGroup tabs="JSON,YAML">
+      ````json
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "My API",
+    "version": "1.0.0"
+  }
+}
+      ````
+      ````yaml
+openapi: 3.0.0
+info:
+  title: My API
+  version: 1.0.0
+      ````
+    </CodeGroup>
+  </Tab>
+  <Tab title="GraphQL" icon="code">
+    Document GraphQL schemas and operations.
+    
+    <CodeGroup tabs="Schema,Query">
+      ````graphql
+type Query {
+  users: [User!]!
+  user(id: ID!): User
+}
+      ````
+      ````graphql
+query GetUsers {
+  users {
+    id
+    name
+    email
+  }
+}
+      ````
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+## Webhook Configuration
+
+Set up webhooks to automatically trigger documentation generation when your code changes.
+
+<Expandable title="Webhook Setup Guide" default-open="false">
+  Configure webhooks for real-time documentation updates.
+  
+  <ParamField query="event" param-type="string" required="true">
+    Type of event that triggered the webhook.
+  </ParamField>
+  
+  <ResponseField name="status" field-type="string" required="true">
+    Status of the webhook processing.
+  </ResponseField>
+</Expandable>
+
+## CI/CD Integration
+
+Integrate Aaron AI into your continuous integration and deployment pipelines.
+
+<CodeGroup tabs="GitHub Actions,Jenkins">
+  ````yaml
+name: Generate Docs
+on:
+  push:
+    branches: [main]
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      - name: Generate Documentation
+        run: curl -X POST https://api.aaron.ai/v1/generate
+  ````
+  ````groovy
+pipeline {
+  agent any
+  stages {
+    stage('Generate Docs') {
+      steps {
+        sh 'curl -X POST https://api.aaron.ai/v1/generate'
+      }
+    }
+  }
+}
+  ````
+</CodeGroup>
+
+## Data Source Types
+
+Aaron AI can integrate with various data sources for comprehensive documentation.
+
+| Source Type | Description | Use Case |
+|-------------|-------------|----------|
+| Code Repositories | Git-based code storage | API documentation from code |
+| API Specs | OpenAPI, GraphQL schemas | Interactive API docs |
+| Database Schemas | SQL, NoSQL structures | Data model documentation |
+| Configuration Files | YAML, JSON configs | Setup and deployment guides |
+
+<ExpandableGroup>
+  <Expandable title="Supported Formats" default-open="false">
+    Learn about all supported file formats and integration options.
+  </Expandable>
+  <Expandable title="Custom Integrations" default-open="false">
+    Build custom integrations using our webhook API.
+  </Expandable>
+</ExpandableGroup>
+
+## Monitoring and Logging
+
+Track integration health and performance with our monitoring tools.
+
+<Callout kind="tip">
+  Use our dashboard to monitor webhook deliveries and integration status in real-time.
+</Callout>
+
+## Best Practices
+
+- Test integrations in staging environments first
+- Implement proper error handling and retries
+- Use version control for your documentation configurations
+- Set up alerts for integration failures
+
+## Troubleshooting
+
+Common integration issues and solutions:
+
+- **Webhook failures**: Check network connectivity and webhook URLs
+- **Authentication errors**: Verify API keys and permissions
+- **Rate limiting**: Implement exponential backoff strategies
+- **Data parsing errors**: Validate input formats before integration
+
+This guide provides everything you need to successfully integrate Aaron AI with your development workflow.

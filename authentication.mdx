@@ -1,0 +1,160 @@
+---
+title: Authentication
+description: Learn how to authenticate with Aaron AI APIs and secure your documentation
+---
+
+## Overview
+
+Authentication is crucial for securing your interactions with Aaron AI. We support multiple authentication methods to ensure flexibility for different use cases, from simple API key authentication to OAuth flows for enterprise integrations.
+
+## API Key Authentication
+
+The most common way to authenticate with Aaron AI is through API keys. These keys provide secure access to our APIs without requiring complex OAuth setups.
+
+<Steps>
+  <Step title="Generate API Key" icon="key">
+    Log into your Aaron AI dashboard and navigate to the API Keys section.
+  </Step>
+  <Step title="Configure Permissions" icon="settings">
+    Set the appropriate permissions for your key based on your needs.
+  </Step>
+  <Step title="Use in Requests" icon="send">
+    Include the key in your API requests as a Bearer token.
+  </Step>
+</Steps>
+
+<Callout kind="danger">
+  Never share your API keys publicly or commit them to version control. Use environment variables or secure key management systems.
+</Callout>
+
+## OAuth Integration
+
+For enterprise customers, we offer OAuth 2.0 integration to provide seamless authentication with existing identity providers.
+
+<Tabs>
+  <Tab title="Google OAuth" icon="globe">
+    Integrate with Google accounts for easy authentication.
+    
+    <CodeGroup tabs="JavaScript,Python">
+      ````javascript
+const { OAuth2Client } = require('google-auth-library');
+const client = new OAuth2Client(CLIENT_ID);
+      ````
+      ````python
+from google.oauth2 import id_token
+from google.auth.transport import requests
+      ````
+    </CodeGroup>
+  </Tab>
+  <Tab title="GitHub OAuth" icon="github">
+    Use GitHub accounts for developer-focused authentication.
+    
+    <CodeGroup tabs="JavaScript,Python">
+      ````javascript
+const { createOAuthUserAuth } = require('@octokit/auth-oauth-user');
+const auth = createOAuthUserAuth({
+  clientId: CLIENT_ID,
+  clientSecret: CLIENT_SECRET
+});
+      ````
+      ````python
+from github import Github
+g = Github(login_or_token=YOUR_TOKEN)
+      ````
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+## Token Management
+
+Proper token management ensures security and prevents unauthorized access. Implement token rotation and expiration handling.
+
+<Expandable title="Token Rotation Best Practices" default-open="false">
+  Regularly rotate your API keys to minimize security risks.
+  
+  - Set expiration times for tokens
+  - Implement automatic rotation scripts
+  - Monitor token usage patterns
+  
+  <ResponseField name="expires_at" field-type="string" required="true">
+    ISO 8601 timestamp indicating token expiration.
+  </ResponseField>
+</Expandable>
+
+## Security Considerations
+
+<Callout kind="info">
+  Always use HTTPS for all API communications to protect your authentication credentials in transit.
+</Callout>
+
+## Error Handling
+
+Common authentication errors and how to resolve them:
+
+| Error Code | Description | Resolution |
+|------------|-------------|------------|
+| `401` | Invalid credentials | Check API key validity |
+| `403` | Insufficient permissions | Verify token scopes |
+| `429` | Rate limit exceeded | Implement backoff strategy |
+
+<ExpandableGroup>
+  <Expandable title="Handling Rate Limits" default-open="false">
+    When you exceed API rate limits, implement exponential backoff.
+  </Expandable>
+  <Expandable title="Token Expiration" default-open="false">
+    Handle token refresh automatically in your applications.
+  </Expandable>
+</ExpandableGroup>
+
+## Integration Examples
+
+Here's how to implement authentication in different programming languages:
+
+<CodeGroup tabs="Node.js,Python,Go">
+  ````javascript
+const axios = require('axios');
+
+const client = axios.create({
+  baseURL: 'https://api.aaron.ai/v1',
+  headers: {
+    'Authorization': `Bearer ${process.env.AARON_API_KEY}`
+  }
+});
+  ````
+  ````python
+import requests
+
+headers = {
+  'Authorization': f'Bearer {os.environ["AARON_API_KEY"]}'
+}
+response = requests.get('https://api.aaron.ai/v1/docs', headers=headers)
+  ````
+  ````go
+package main
+
+import (
+  "os"
+  "net/http"
+)
+
+func main() {
+  req, _ := http.NewRequest("GET", "https://api.aaron.ai/v1/docs", nil)
+  req.Header.Set("Authorization", "Bearer "+os.Getenv("AARON_API_KEY"))
+}
+  ````
+</CodeGroup>
+
+## Best Practices
+
+- Use environment variables for sensitive credentials
+- Implement proper error handling for authentication failures
+- Regularly audit and rotate your API keys
+- Use the principle of least privilege when setting permissions
+
+## Troubleshooting
+
+<Callout kind="tip">
+  If you're experiencing persistent authentication issues, check our status page or contact support with your request ID.
+</Callout>
+
+This comprehensive authentication guide ensures you can securely integrate with Aaron AI while maintaining best security practices.
